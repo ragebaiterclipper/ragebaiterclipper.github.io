@@ -525,6 +525,15 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
 @media (max-width: 600px) { :root { --isla: calc(12px + env(safe-area-inset-bottom, 0px)); } .linea { padding-left: 34px; gap: 26px; }
   .mascota, .vuelo { width: 150px; } .cierre { padding: 80px 20px 24px; gap: 11px; } .pie { padding-top: 18px; gap: 5px 24px; } .mini { --d: 54px; } .globo { bottom: calc(var(--isla) + 91px); } }
 
+/* Portada despejada: sin isla hasta que se empieza a bajar */
+.linea, .mini { transition: translate .55s cubic-bezier(.2,1.25,.4,1), visibility 0s; }
+.linea.oculta, .mini.oculta { translate: 0 170px; visibility: hidden; transition: translate .3s ease-in, visibility 0s .3s; }
+@media (prefers-reduced-motion: reduce) { .linea, .mini, .linea.oculta, .mini.oculta { transition: none; } }
+.hero { padding-block: clamp(20px, 3.4vh, 40px) clamp(48px, 7vw, 80px); }
+@media (min-width: 761px) { .hero-clip { width: min(100%, 372px, calc((100svh - 150px) * .5625)); } }
+@media (min-width: 761px) and (max-height: 780px) { .hero { align-items: start; padding-top: 16px; } .hero h1 { font-size: clamp(2rem, 6.6vh, 3.1rem); } .hero > div:first-child { gap: 12px; } .hero > div:first-child > p { font-size: 1.05rem; line-height: 1.45; } .oferta { padding: 14px 20px; gap: 7px; } }
+@media (max-width: 760px) { .hero-clip { width: min(64%, 240px, 28svh); } }
+
 /* Celular: los videos se deslizan de lado */
 @media (max-width: 760px) {
   .antes-despues { grid-template-columns: 1fr; }
@@ -1333,9 +1342,28 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
       var p = Math.max(0, Math.min(1, (px - cajas[k][0]) / cajas[k][1]));
       window.scrollTo({ top: topes[k] + (topes[k + 1] - topes[k]) * p, behavior: "instant" });
     }
+    // La isla no tapa la portada: entra cuando la tarjeta del boton ya quedo mas arriba
+    var oferta = document.querySelector(".hero .oferta"), oculta = null;
+    function asomar() {
+      if (arrastra !== null) return;
+      var si = scrollY < 40 || oferta.getBoundingClientRect().bottom > innerHeight - 120;
+      if (si === oculta) return;
+      var entra = oculta === true && !si; oculta = si;
+      linea.classList.toggle("oculta", si); mini.classList.toggle("oculta", si);
+      clearTimeout(cuadro.espera);
+      if (si) { globo.classList.remove("ver"); return; }
+      if (entra && mov && salto.animate && !enGrande) {       // la bola llega saltando desde la izquierda
+        mini.style.transition = "none"; setTimeout(function () { mini.style.transition = ""; }, 60);
+        salto.classList.remove("brinca");
+        salto.animate([{ translate: "0 190px", scale: "1 1", easing: "cubic-bezier(.2,.7,.4,1)" }, { translate: "0 -92px", scale: ".95 1.06", offset: .42, easing: "cubic-bezier(.6,0,.8,.4)" },
+          { translate: "0 0", scale: ".94 1.08", offset: .7 }, { translate: "0 0", scale: "1.16 .78", offset: .78 }, { translate: "0 -9px", scale: ".96 1.05", offset: .9 }, { translate: "0 0", scale: "1 1" }], { duration: 950 });
+        rueda.animate([{ translate: "-190px 0", rotate: "-400deg" }, { translate: "0 0", rotate: "0deg", offset: .7 }, { translate: "0 0", rotate: "0deg" }], { duration: 950 });
+      }
+      cuadro.espera = setTimeout(function () { if (arrastra === null && !enGrande && !volando) decir(dichas[0] ? seccion : 0); }, entra ? 1050 : 650);
+    }
     function decir(k, siempre) {
       var texto = (FRASES[actual] || FRASES.es)[k];
-      if (!texto || (dichas[k] && !siempre)) return;
+      if (oculta || !texto || (dichas[k] && !siempre)) return;
       dichas[k] = true; globo.textContent = texto; ubicarGlobo(); globo.classList.add("ver");
       clearTimeout(apagar); apagar = setTimeout(function () { globo.classList.remove("ver"); }, 4200);
     }
@@ -1459,9 +1487,10 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
           if (n === l.k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
         if (l.k > 3) preparar();
         globo.classList.remove("ver");
-        if (inicio && mov && !volvia && !enGrande) { salto.classList.remove("brinca"); void salto.offsetWidth; salto.classList.add("brinca"); }
+        if (inicio && mov && !volvia && !enGrande && !oculta) { salto.classList.remove("brinca"); void salto.offsetWidth; salto.classList.add("brinca"); }
         clearTimeout(cuadro.espera); cuadro.espera = setTimeout(function () { if (!arrastra && !enGrande && !volando) decir(l.k); }, 650);
       }
+      asomar();
       if (globo.classList.contains("ver")) ubicarGlobo();
       vivo = sigue;
       if (sigue) requestAnimationFrame(cuadro);
@@ -1480,7 +1509,7 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
       if (arrastra === null || (!corrio && Math.abs(e.clientX - arrastra) < 6)) return;
       corrio = true; globo.classList.remove("ver"); irA(e.clientX - pista.getBoundingClientRect().left);
     });
-    ["pointerup", "pointercancel"].forEach(function (ev) { mini.addEventListener(ev, function () { arrastra = null; }); });
+    ["pointerup", "pointercancel"].forEach(function (ev) { mini.addEventListener(ev, function () { arrastra = null; despertar(); }); });
     mini.addEventListener("click", function (e) { if (corrio) { e.preventDefault(); corrio = false; } });
     mini.addEventListener("dragstart", function (e) { e.preventDefault(); });
     mini.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && arrastra === null) decir(seccion, true); });
