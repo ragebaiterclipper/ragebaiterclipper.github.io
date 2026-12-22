@@ -386,6 +386,166 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
 @media (max-width: 760px) { .pasos, .incluye { grid-template-columns: 1fr; } .eyebrow { font-size: 0.8rem; } }
 @media (max-width: 520px) { .btn-top { display: none; } .pie { justify-content: center; text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .clip .tel, .incluye li { transition: none; } .clip .tel:hover, .incluye li:hover { transform: none; } }
+
+/* ================= Version 2: menos amarillo, mas color de los videos, menos cajas ================= */
+:root { --step-2: clamp(2rem, 4.6vw, 3.1rem); }
+body { background: var(--bg); }
+section { border-top: 0; padding-block: clamp(56px, 8vw, 104px); }
+.eyebrow::before { box-shadow: none; }
+.oferta { border-color: var(--line); box-shadow: var(--sombra); }
+.oferta .gratis { background: none; color: inherit; padding: 0; border-radius: 0; clip-path: none; box-shadow: inset 0 -0.14em 0 var(--caption); }
+.anim .oferta .gratis::after { display: none; }
+.hero-clip::before { background: radial-gradient(closest-side, rgb(210 170 140 / 0.20), transparent); }
+.confianza li::before, .paquete li::before, :root:not([data-theme="dark"]) .paquete li::before { background: var(--muted); }
+.paquete.destacado li::before { background: var(--caption) !important; }
+.por-clip b { background: none; color: var(--ink); padding: 0; }
+.paquete:hover { box-shadow: var(--sombra); border-color: var(--muted); }
+.paquete.destacado:hover { box-shadow: 0 0 0 1px var(--caption), 0 24px 60px -24px rgb(255 214 10 / 0.35); border-color: var(--caption); }
+.faq details { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 18px 0; }
+.faq { gap: 0; }
+.faq details:hover, .faq details[open] { border-color: var(--muted); }
+.ficha { background: none; border: 0; box-shadow: none; padding: 0; }
+
+/* Pasos: numeros grandes en vez de cajas */
+.pasos { gap: clamp(24px, 4vw, 48px); }
+.pasos li { padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; }
+.pasos li::before { width: auto; height: auto; display: block; background: none; color: var(--ink); opacity: .22; font-size: clamp(4rem, 8vw, 6rem); line-height: 1; letter-spacing: -0.05em; margin-bottom: 14px; }
+
+/* Antes y despues, protagonista */
+.antes-despues { grid-template-columns: minmax(0, 420px) 1fr; gap: clamp(28px, 7vw, 96px); }
+.comparar { width: 100%; }
+.antes-despues h2 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1; }
+.antes-despues .sub { font-size: 1.15rem; margin-block: 20px 26px; }
+.logros { list-style: none; margin: 0; padding: 0; font: 700 1.05rem var(--font-display); }
+.logros li { padding-block: 13px; border-top: 1px solid var(--line); }
+
+/* Videos limpios */
+.v-limpio video { cursor: pointer; }
+.v-sonido { width: 44px; height: 44px; transition: background .2s ease; }
+.v-sonido:hover { background: rgb(0 0 0 / 0.8); }
+.v-play { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 0; border-radius: 50%; z-index: 3;
+  display: none; place-items: center; background: rgb(0 0 0 / 0.55); color: #fff; cursor: pointer; }
+.v-play svg { width: 30px; height: 30px; }
+.v-limpio.pausado .v-play { display: grid; }
+.v-pie { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 10px; height: 68px; padding: 0 68px 0 16px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.55)); color: #fff; font: 700 .76rem var(--font-body); font-variant-numeric: tabular-nums; }
+.v-avance { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 32px; margin: 0; background: none; cursor: pointer; touch-action: none; --p: 0%; }
+.v-avance::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #fff var(--p), rgb(255 255 255 / 0.35) var(--p)); }
+.v-avance::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #fff var(--p), rgb(255 255 255 / 0.35) var(--p)); }
+.v-avance::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 0; border-radius: 50%; background: #fff; }
+.v-avance::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.escena .clip:not(.activo) .v-pie { display: none; }
+
+/* Motion graphics: banda a todo el ancho con el color del video */
+.motion { position: relative; color: #fff; --muted: rgb(255 255 255 / 0.74); --line: rgb(255 255 255 / 0.28); --surface: transparent; }
+.motion { --borde: clamp(170px, 24vw, 300px); padding-block: var(--borde); margin-top: calc(var(--borde) * -0.35); }
+.motion::before { content: ""; position: absolute; inset: 0 -100vmax; z-index: -1; background: #6d1512; transition: background-color .9s ease;
+  --m: linear-gradient(to bottom, transparent, rgb(0 0 0 / .06) calc(var(--borde) * .16), rgb(0 0 0 / .26) calc(var(--borde) * .36), rgb(0 0 0 / .62) calc(var(--borde) * .60), rgb(0 0 0 / .9) calc(var(--borde) * .82), #000 var(--borde),
+    #000 calc(100% - var(--borde)), rgb(0 0 0 / .9) calc(100% - var(--borde) * .82), rgb(0 0 0 / .62) calc(100% - var(--borde) * .60), rgb(0 0 0 / .26) calc(100% - var(--borde) * .36), rgb(0 0 0 / .06) calc(100% - var(--borde) * .16), transparent);
+  -webkit-mask: var(--m); mask: var(--m); }
+.motion h2 { font-size: clamp(2.7rem, 8.4vw, 6rem); line-height: .98; letter-spacing: -0.035em; }
+.motion .sub { font-size: clamp(1.05rem, 1.7vw, 1.3rem); max-width: 46ch; margin-top: 18px; }
+.motion .flechas { top: calc(var(--borde) + 6px); }
+.motion[data-tema="claro"]::before { background: #e6e2d9; }
+.motion[data-tema="morado"]::before { background: #34208a; }
+.motion[data-tema="claro"] { color: #1c1b19; --muted: #57534b; --line: rgb(0 0 0 / 0.25); }
+.motion h2, .motion .sub, .motion .aviso, .motion figcaption b, .motion figcaption span { transition: color .9s ease; }
+@media (min-width: 761px) {
+  .escena { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; }
+  .escena .clip { transition: transform .7s var(--suave), opacity .5s ease; transform: scale(.84); opacity: .62; }
+  .escena .clip:hover { opacity: .9; }
+  .motion .aviso { margin-top: 44px; }
+  .escena .clip.activo { transform: scale(1.04); opacity: 1; }
+}
+.escena .clip:not(.activo) .v-sonido { display: none; }
+
+/* La mascota se asoma en el cierre */
+.cierre { margin-top: clamp(150px, 17vw, 200px); padding-top: clamp(120px, 14vw, 165px); position: relative; background: var(--surface); }
+.cara { display: block; width: 100%; height: 100%; background: url(mascota_mira.webp) 50% 50% / 1300% 700% no-repeat; }
+.mascota { position: absolute; left: 50%; top: 0; width: clamp(210px, 27vw, 290px); aspect-ratio: 1; transform: translate(-50%, -58%); filter: drop-shadow(0 26px 30px rgb(0 0 0 / 0.45)); }
+.mascota .cara { background-image: url(mascota_mira_grande.webp); }
+.anim .mascota { animation: flota 5s ease-in-out infinite; }
+@keyframes flota { 0%, 100% { transform: translate(-50%, -58%) rotate(-3deg); } 50% { transform: translate(-50%, -63%) rotate(3deg); } }
+
+/* En pantallas tactiles se desliza con el dedo */
+/* Flechas para pasar de un video a otro (con mouse) */
+.carril, .carril .clips { position: relative; }
+.flechas { position: absolute; right: 0; top: clamp(56px, 8vw, 104px); display: none; gap: 8px; z-index: 2; }
+.motion .flechas { display: flex; }
+.flechas button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: inherit; display: grid; place-items: center;
+  cursor: pointer; transition: opacity .3s ease, border-color .3s ease; }
+.flechas button:hover:not(:disabled) { border-color: currentColor; }
+.flechas button:disabled { opacity: .35; cursor: default; }
+.flechas svg { width: 20px; height: 20px; }
+
+/* Isla flotante: la mascota rueda por el riel */
+.wrap { padding-bottom: 6px; }
+:root { --isla: calc(18px + env(safe-area-inset-bottom, 0px)); }
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+.linea { --c: #d9d7cf; position: fixed; left: 50%; bottom: var(--isla); z-index: 30; transform: translateX(-50%); width: min(560px, calc(100% - 28px)); height: 56px; display: flex; align-items: center; gap: 30px;
+  padding: 0 6px 0 38px; border-radius: 99px; color: #f1f1ec; background: rgb(30 31 37 / .82); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 16px 40px rgb(0 0 0 / .42); }
+.linea:has(.t-antes.ahora) { --c: #38bdf8; } .linea:has(.t-ejemplos.ahora) { --c: #3ddc84; } .linea:has(.t-trabajo.ahora) { --c: #b9a7ff; } .linea:has(.t-paquetes.ahora) { --c: #ffd60a; }
+.linea:has(.t-preguntas.ahora) { --c: #ff9f6b; } .linea:has(.t-contacto.ahora) { --c: #5fd694; } .linea:has(.t-motion.ahora) { --c: #ff6a5e; }
+body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9; } body:has(.motion[data-tema="morado"]) .linea:has(.t-motion.ahora) { --c: #9d86ff; }
+.pista { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; }
+.pista::before, .aguja { content: ""; position: absolute; left: 0; top: 23px; height: 5px; border-radius: 5px; pointer-events: none; }
+.pista::before { right: 0; background: rgb(255 255 255 / .15); }
+.aguja { width: 0; background: var(--c); transition: background-color .4s ease; }
+.tramo { flex: 1 1 0; min-width: 0; color: inherit; text-decoration: none; }
+.tramo:focus-visible { outline: 2px solid var(--c); outline-offset: -8px; border-radius: 12px; }
+.tramo span { position: absolute; left: 0; right: 0; top: 35px; text-align: center; font: 700 .74rem/1 var(--font-body); pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+.tramo.ahora span { opacity: .82; }
+@media (hover: hover) { .pista:has(.tramo:hover) .tramo span { opacity: 0; } .pista .tramo:hover span { opacity: 1 !important; } }
+.wa-flotante { position: static; flex: none; width: 44px; height: 44px; box-shadow: none; }
+.wa-flotante svg { width: 24px; height: 24px; }
+.mini { --d: 60px; position: fixed; left: calc(var(--d) / -2); bottom: calc(var(--isla) + 26px); z-index: 32; width: var(--d); height: var(--d); border-radius: 50%; cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.mini:active { cursor: grabbing; }
+.salto, .rueda { display: block; width: 100%; height: 100%; }
+.mini .cara { filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.4)); }
+.mini.fuera { opacity: 0; pointer-events: none; } .mini.vuela { opacity: 0; }
+/* La bola que salta entre la isla y el cierre (solo se mueve con transform: va a los fps de la pantalla) */
+.mascota.vacia .cara { visibility: hidden; }
+.vuelo { position: fixed; left: 0; top: 0; z-index: 33; width: clamp(210px, 27vw, 290px); aspect-ratio: 1; pointer-events: none; visibility: hidden; will-change: transform; filter: drop-shadow(0 26px 30px rgb(0 0 0 / 0.45)); }
+.vuelo .cara { background-image: url(mascota_mira_grande.webp); will-change: transform; }
+.vuelo.ver { visibility: visible; }
+.chispa { position: fixed; left: 0; top: 0; z-index: 32; width: 11px; height: 11px; border-radius: 50%; pointer-events: none; }
+.salto { transform-origin: 50% 100%; }
+.salto.brinca { animation: brinca .62s ease; }
+@keyframes brinca { 0% { transform: none; } 18% { transform: scale(1.12, .84); } 48% { transform: translateY(-20px) scale(.96, 1.06); } 78% { transform: scale(1.08, .9); } 100% { transform: none; } }
+.anim .mini.baila .salto { animation: baila .62s ease-in-out infinite alternate; }
+@keyframes baila { from { transform: rotate(-9deg); } to { transform: rotate(9deg) translateY(-4px); } }
+.globo { position: fixed; bottom: calc(var(--isla) + 98px); z-index: 31; width: max-content; max-width: min(260px, 74vw); padding: 10px 14px; border-radius: 14px; background: #fff; color: #15161a;
+  font: 700 .86rem/1.35 var(--font-body); text-decoration: none; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); opacity: 0; visibility: hidden; transform: translateY(8px) scale(.96); transform-origin: var(--pico, 50%) 100%;
+  transition: opacity .25s ease, transform .35s var(--suave), visibility 0s .3s; }
+.globo::after { content: ""; position: absolute; left: var(--pico, 50%); bottom: -5px; width: 12px; height: 12px; margin-left: -6px; background: inherit; transform: rotate(45deg); }
+.globo.ver { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (max-height: 900px) and (min-width: 601px) { .mascota, .vuelo { width: clamp(150px, 26vh, 290px); } .cierre { padding-top: 14.5vh; padding-bottom: 4.6vh; } .pie { padding-top: 22px; } }
+@media (max-width: 600px) { :root { --isla: calc(12px + env(safe-area-inset-bottom, 0px)); } .linea { padding-left: 34px; gap: 26px; }
+  .mascota, .vuelo { width: 150px; } .cierre { padding: 80px 20px 24px; gap: 11px; } .pie { padding-top: 18px; gap: 5px 24px; } .mini { --d: 54px; } .globo { bottom: calc(var(--isla) + 91px); } }
+
+/* Celular: los videos se deslizan de lado */
+@media (max-width: 760px) {
+  .antes-despues { grid-template-columns: 1fr; }
+  .antes-despues > div:last-child { order: -1; }
+  .comparar { width: min(84vw, 360px); margin-inline: auto; }
+  .logros { display: none; }
+  .clips { display: flex; max-width: none; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * clamp(16px, 4vw, 40px)); padding: 90px 14vw 100px; margin-block: -84px -90px; scrollbar-width: none; }
+  .clips.yendo { scroll-snap-type: none; }
+  .clips.arrastrando { scroll-snap-type: none; cursor: grabbing; user-select: none; -webkit-user-select: none; }
+  .clips.arrastrando video { cursor: grabbing; }
+  .carril .sub, .carril .aviso { position: relative; }
+  .flechas { display: flex; }
+  .carril h2 { padding-right: 112px; }
+  .clips::-webkit-scrollbar { display: none; }
+  .clips .clip { flex: 0 0 72vw; max-width: 340px; scroll-snap-align: center; }
+  .pasos li { display: grid; grid-template-columns: 64px 1fr; column-gap: 12px; }
+  .pasos li::before { grid-row: span 2; font-size: 4rem; margin: 0; }
+}
+@media (max-width: 760px) and (hover: none) { .carril .flechas { display: none; } .carril h2 { padding-right: 0; } }
+@media (prefers-reduced-motion: reduce) { .motion::before, .escena .clip { transition: none; } }
 </style>
 </head>
 <body>
@@ -441,26 +601,6 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
     </div>
   </div>
 
-  <section aria-labelledby="t-ejemplos" class="revelar">
-    <h2 id="t-ejemplos" data-i18n-html="h-ejemplos">Ejemplos de <span class="hl">mi edición</span></h2>
-    <p class="sub" data-i18n="sub-ejemplos">Clips completos, listos para subir. Activa el sonido para verlos como en el celular.</p>
-    <div class="clips">
-      <figure class="clip">
-        <div class="tel"><video data-luz="230 230 230" src="clips/clip11.mp4" poster="clips/clip11.jpg" controls muted loop playsinline preload="none"></video></div>
-        <figcaption><b>Así nació Venezuela Rial Nasti</b><span data-i18n="cat-beat">Productor / beats · 0:59</span><small class="encargo" data-i18n="encargo">Encargo real · AG SixTeen</small></figcaption>
-      </figure>
-      <figure class="clip">
-        <div class="tel"><video data-luz="56 210 240" src="clips/clip12.mp4" poster="clips/clip12.jpg" controls muted loop playsinline preload="none"></video></div>
-        <figcaption><b>Subathon de Titiz999</b><span data-i18n="cat-subathon">Streamer / anuncio · 0:22</span><small class="encargo" data-i18n="encargo-titiz">Encargo real · Titiz999</small></figcaption>
-      </figure>
-      <figure class="clip">
-        <div class="tel"><video data-luz="56 189 248" src="clips/clip10.mp4" poster="clips/clip10.jpg" controls muted loop playsinline preload="none"></video></div>
-        <figcaption><b>Lo que le vamos a regalar al público</b><span data-i18n="cat-vlog">Vlog / música · 0:42</span></figcaption>
-      </figure>
-    </div>
-    <p class="aviso" data-i18n="aviso">Ejemplos hechos con contenido público de The Wild Project (con Luisito Comunica), Cero y YSY A, en YouTube, para mostrar el estilo de edición. Salvo los de AG SixTeen y Titiz999, no son clientes ni trabajos encargados.</p>
-  </section>
-
   <section aria-labelledby="t-antes" class="revelar azul">
     <div class="antes-despues">
       <div class="tel comparar" id="comparar">
@@ -475,48 +615,62 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
         </button>
       </div>
       <div>
-        <h2 id="t-antes" data-i18n-html="h-antes">Antes y <span class="hl">después</span></h2>
+        <h2 id="t-antes" data-i18n-html="h-antes">Antes y después</h2>
         <p class="sub" data-i18n="sub-antes">El mismo momento: el video original tal como se grabó y el clip que entrego. Desliza la barra para comparar.</p>
+        <ul class="logros">
+          <li data-i18n="ad1">De horizontal a vertical</li>
+          <li data-i18n="ad2">Título que engancha</li>
+          <li data-i18n="ad3">Subtítulos palabra por palabra</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="t-motion" class="revelar">
-    <h2 id="t-motion">Motion <span class="hl">graphics</span></h2>
-    <p class="sub" data-i18n="sub-motion">Anuncios hechos desde cero: la idea, la animación y el sonido.</p>
+  <section aria-labelledby="t-ejemplos" class="revelar carril">
+    <h2 id="t-ejemplos" data-i18n-html="h-ejemplos">Ejemplos de mi edición</h2>
+    <p class="sub" data-i18n="sub-ejemplos">Clips completos, listos para subir. Activa el sonido para verlos como en el celular.</p>
+    <div class="flechas"><button type="button" class="f-ant" aria-label="Video anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="f-sig" aria-label="Video siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
     <div class="clips">
       <figure class="clip">
-        <div class="tel"><video data-luz="255 70 60" src="ads/elevator.mp4" poster="ads/elevator.jpg" controls muted loop playsinline preload="none"></video></div>
+        <div class="tel v-limpio"><video data-luz="230 230 230" src="clips/clip11.mp4" poster="clips/clip11.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
+        <figcaption><b>Así nació Venezuela Rial Nasti</b><span data-i18n="cat-beat">Productor / beats · 0:59</span><small class="encargo" data-i18n="encargo">Encargo real · AG SixTeen</small></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="tel v-limpio"><video data-luz="56 210 240" src="clips/clip12.mp4" poster="clips/clip12.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
+        <figcaption><b>Subathon de Titiz999</b><span data-i18n="cat-subathon">Streamer / anuncio · 0:22</span><small class="encargo" data-i18n="encargo-titiz">Encargo real · Titiz999</small></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="tel v-limpio"><video data-luz="56 189 248" src="clips/clip10.mp4" poster="clips/clip10.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
+        <figcaption><b>Lo que le vamos a regalar al público</b><span data-i18n="cat-vlog">Vlog / música · 0:42</span></figcaption>
+      </figure>
+    </div>
+    <p class="aviso" data-i18n="aviso">Ejemplos hechos con contenido público de The Wild Project (con Luisito Comunica), Cero y YSY A, para mostrar el estilo de edición. Salvo los de AG SixTeen y Titiz999, no son clientes ni trabajos encargados.</p>
+  </section>
+
+  <section aria-labelledby="t-motion" class="revelar motion carril" id="motion">
+    <h2 id="t-motion">Motion graphics</h2>
+    <p class="sub" data-i18n="sub-motion">Esto ya no son clips: son animaciones y anuncios que hago desde cero, con la idea, el movimiento y el sonido.</p>
+    <div class="flechas"><button type="button" class="f-ant" aria-label="Video anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="f-sig" aria-label="Video siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div class="clips escena">
+      <figure class="clip" data-tema="rojo">
+        <div class="tel v-limpio"><video data-luz="255 70 60" src="ads/elevator.mp4" poster="ads/elevator.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
         <figcaption><b>Falling Elevator</b><span data-i18n="mg-elevator">Animación 3D · 0:32</span></figcaption>
       </figure>
-      <figure class="clip">
-        <div class="tel"><video data-luz="168 130 235" src="ads/hush.mp4" poster="ads/hush.jpg" controls muted loop playsinline preload="none"></video></div>
+      <figure class="clip" data-tema="claro">
+        <div class="tel v-limpio"><video data-luz="168 130 235" src="ads/hush.mp4" poster="ads/hush.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
         <figcaption><b>Hush</b><span data-i18n="mg-hush">Audífonos en 3D · 0:20</span></figcaption>
       </figure>
-      <figure class="clip">
-        <div class="tel"><video data-luz="255 70 60" src="ads/mascot.mp4" poster="ads/mascot.jpg" controls muted loop playsinline preload="none"></video></div>
+      <figure class="clip" data-tema="morado">
+        <div class="tel v-limpio"><video data-luz="255 70 60" src="ads/mascot.mp4" poster="ads/mascot.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
         <figcaption><b>Ragebaiter Clips</b><span data-i18n="mg-me">Mi propio servicio · 0:24</span></figcaption>
       </figure>
     </div>
     <p class="aviso" data-i18n="aviso-motion">Hush es una marca inventada para mostrar mi trabajo.</p>
   </section>
 
-  <section aria-labelledby="t-incluye" class="revelar">
-    <h2 id="t-incluye" data-i18n-html="h-incluye">Qué lleva <span class="hl">cada clip</span></h2>
-    <p class="sub" data-i18n="sub-incluye">Lo que ves en los ejemplos, aplicado a tu contenido.</p>
-    <ul class="incluye">
-      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h4M14 15h3M7 11h10"/></svg></span><b data-i18n="f1">Subtítulos animados</b><small data-i18n="f1d">Palabra por palabra, con las palabras clave resaltadas.</small></li>
-      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg></span><b data-i18n="f2">Título gancho</b><small data-i18n="f2d">Una frase al inicio que hace que se queden a mirar.</small></li>
-      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span><b data-i18n="f3">Zooms en el momento fuerte</b><small data-i18n="f3d">Van a la cara de quien habla, con sonido de impacto.</small></li>
-      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M6 12h12"/></svg></span><b data-i18n="f4">Formato para streams</b><small data-i18n="f4d">El juego arriba y tu cámara abajo, sin recortar.</small></li>
-      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5 4.8"/></svg></span><b data-i18n="f5">Podcasts con varias personas</b><small data-i18n="f5d">La cámara sigue a quien está hablando.</small></li>
-      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><b data-i18n="f6">Listo para publicar</b><small data-i18n="f6d">Con portada, descripción y hashtags.</small></li>
-    </ul>
-  </section>
-
   <section aria-labelledby="t-calidad" class="calidad revelar">
     <div>
-      <h2 id="t-calidad" data-i18n-html="h-calidad">Calidad de <span class="hl">verdad</span>, no solo bonito</h2>
+      <h2 id="t-calidad" data-i18n-html="h-calidad">Calidad de verdad, no solo bonito</h2>
       <p class="sub" data-i18n="sub-calidad">Cada clip sale del video original en alta calidad y con el audio al nivel que usan las plataformas. Se ve nítido y suena parejo en cualquier celular.</p>
     </div>
     <dl class="ficha">
@@ -528,7 +682,7 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
   </section>
 
   <section aria-labelledby="t-pasos" class="revelar">
-    <h2 id="t-pasos" data-i18n-html="h-pasos">Cómo <span class="hl">trabajamos</span></h2>
+    <h2 id="t-pasos" data-i18n-html="h-pasos">Cómo trabajamos</h2>
     <p class="sub" data-i18n="sub-pasos">Tú sigues creando. Yo me encargo del resto.</p>
     <ol class="pasos">
       <li><b data-i18n="p1">Me pasas el link</b><p data-i18n="p1d">Tu VOD de Twitch o Kick, tu podcast o tu video de YouTube.</p></li>
@@ -538,7 +692,7 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
   </section>
 
   <section aria-labelledby="t-paquetes" class="revelar">
-    <h2 id="t-paquetes" data-i18n-html="h-paquetes">Paquetes <span class="hl">semanales</span></h2>
+    <h2 id="t-paquetes" data-i18n-html="h-paquetes">Paquetes semanales</h2>
     <p class="sub" data-i18n="sub-paquetes">Elige según cuánto publicas.</p>
     <div class="paquetes">
       <div class="paquete">
@@ -602,14 +756,14 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
   <section aria-labelledby="t-sobre" class="sobre revelar">
     <img src="icono-512.png" alt="Logo de Ragebaiter Clips" width="140" height="140">
     <div>
-      <h2 id="t-sobre" data-i18n-html="h-sobre">Sobre <span class="hl">mí</span></h2>
+      <h2 id="t-sobre" data-i18n-html="h-sobre">Sobre mí</h2>
       <p data-i18n="sobre1">Soy Ariel, editor de clips verticales desde Bolivia. Trabajas directamente conmigo, sin intermediarios: la misma persona que edita tus videos es la que te responde.</p>
       <p data-i18n="sobre2">Trabajar desde Bolivia me permite cobrar menos que la mayoría de editores sin bajar la calidad: prefiero que me juzgues por los resultados.</p>
     </div>
   </section>
 
   <section aria-labelledby="t-faq" class="revelar">
-    <h2 id="t-faq" data-i18n-html="h-faq">Preguntas <span class="hl">frecuentes</span></h2>
+    <h2 id="t-faq" data-i18n-html="h-faq">Preguntas frecuentes</h2>
     <p class="sub" data-i18n="sub-faq">Si tienes otra duda, escríbeme y te respondo personalmente.</p>
     <div class="faq">
       <details><summary data-i18n="q1">¿Cuánto tardas en entregar los clips?</summary>
@@ -632,6 +786,7 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
   </section>
 
   <section class="cierre revelar" aria-labelledby="t-precio">
+    <div class="mascota" aria-hidden="true"><i class="cara"></i></div>
     <h2 id="t-precio" data-i18n-html="h-precio">Empieza con <span class="hl gratis">2 clips gratis</span></h2>
     <p data-i18n="precio">Mándame el link de tu último video por WhatsApp o por correo y en pocos días tienes tu muestra. Sin compromiso.</p>
     <div class="botones">
@@ -653,9 +808,15 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
   </footer>
 </div>
 
-<a class="wa-flotante wa" href="https://wa.me/59175027789" target="_blank" rel="noopener" aria-label="WhatsApp">
+<nav class="linea" id="linea" aria-label="Línea de edición">
+  <div class="pista" id="pista"><a href="#" class="tramo t-portada"><span data-i18n="s0">Inicio</span></a><a href="#t-antes" class="tramo t-antes"><span data-i18n="s1">Antes</span></a><a href="#t-ejemplos" class="tramo t-ejemplos"><span data-i18n="m1">Ejemplos</span></a><a href="#t-motion" class="tramo t-motion"><span data-i18n="s3">Motion</span></a><a href="#t-calidad" class="tramo t-trabajo"><span data-i18n="s4">Trabajo</span></a><a href="#t-paquetes" class="tramo t-paquetes"><span data-i18n="m3">Paquetes</span></a><a href="#t-sobre" class="tramo t-preguntas"><span data-i18n="m4">Preguntas</span></a><a href="#t-precio" class="tramo t-contacto"><span data-i18n="s7">Empieza</span></a><span class="aguja" aria-hidden="true"></span></div>
+  <a class="wa-flotante wa" href="https://wa.me/59175027789" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
 </a>
+</nav>
+<a class="globo wa" id="globo" href="https://wa.me/59175027789" target="_blank" rel="noopener" tabindex="-1"></a>
+<div class="vuelo" id="vuelo" aria-hidden="true"><i class="cara"></i></div>
+<a class="mini wa" id="mini" href="https://wa.me/59175027789" target="_blank" rel="noopener" draggable="false" aria-label="Hablar con Ariel por WhatsApp"><span class="salto"><span class="rueda"><i class="cara"></i></span></span></a>
 
 <script>
 (function () {
@@ -670,34 +831,28 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
       oferta: "I'll make you <span class=\"gratis\">2 free clips</span> as samples from your latest video.",
       oferta2: "No strings attached and nothing to pay: if you like them, we'll talk.",
       "o-correo": "or by email:", copiar: "Copy", copiado: "Copied!",
-      "h-ejemplos": 'Examples of <span class="hl">my editing</span>',
+      "h-ejemplos": 'Examples of my editing',
       "sub-ejemplos": "Full clips, ready to post. Turn the sound on to watch them like on a phone.",
       "cat-beat": "Producer / beats · 0:59", "encargo": "Real client order · AG SixTeen", "cat-subathon": "Streamer / announcement · 0:22", "encargo-titiz": "Real client order · Titiz999", "cat-vlog": "Vlog / music · 0:42",
-      aviso: "Examples made from public YouTube content by The Wild Project (with Luisito Comunica), Cero and YSY A to show my editing style. Except for AG SixTeen and Titiz999, they are not clients or commissioned jobs.",
-      "sub-motion": "Ads made from scratch: the idea, the animation and the sound.",
+      aviso: "Examples made from public content by The Wild Project (with Luisito Comunica), Cero and YSY A to show my editing style. Except for AG SixTeen and Titiz999, they are not clients or commissioned jobs.",
+      "sub-motion": "These are not clips: they are animations and ads I make from scratch, from the idea to the motion and the sound.",
       "mg-elevator": "3D animation · 0:32", "mg-hush": "3D headphones · 0:20", "mg-me": "My own service · 0:24",
       "aviso-motion": "Hush is a made-up brand to show my work.",
-      "h-antes": 'Before and <span class="hl">after</span>',
+      "h-antes": 'Before and after',
       "sub-antes": "The same moment: the original video as it was recorded and the clip I deliver. Drag the bar to compare.",
-      antes: "Before", despues: "After",
-      "h-incluye": 'What <span class="hl">every clip</span> gets',
-      "sub-incluye": "Everything you see in the examples, applied to your content.",
-      f1: "Animated captions", f1d: "Word by word, with the key words highlighted.",
-      f2: "Hook title", f2d: "One line at the start that makes people stay.",
-      f3: "Zooms on the big moment", f3d: "On the face of whoever is talking, with an impact sound.",
-      f4: "Stream layout", f4d: "Gameplay on top and your camera below, nothing cropped out.",
-      f5: "Podcasts with several people", f5d: "The camera follows whoever is talking.",
-      f6: "Ready to post", f6d: "With a cover image, caption and hashtags.",
-      "h-calidad": '<span class="hl">Real</span> quality, not just pretty',
+      antes: "Before", despues: "After", s0: "Start", s1: "Before", s3: "Motion", s4: "Process", s7: "Let's go", "aria-mini": "Message Ariel on WhatsApp",
+      ad1: "From horizontal to vertical", ad2: "A title that hooks", ad3: "Captions word by word",
+      "aria-play": "Play", "aria-avance": "Move through the video", "aria-ant": "Previous video", "aria-sig": "Next video",
+      "h-calidad": 'Real quality, not just pretty',
       "sub-calidad": "Every clip is cut from the original video in high quality, with the audio at the level the platforms use. Sharp to look at and even to listen to, on any phone.",
       c1: "Resolution", c2: "Smoothness", c2v: "Up to 60 fps", c4: "Loudness", c4v: "Even, at TikTok and YouTube level",
       c6: "Pacing", c6v: "No long silences or off-topic tangents",
-      "h-pasos": 'How <span class="hl">it works</span>',
+      "h-pasos": 'How it works',
       "sub-pasos": "You keep creating. I take care of the rest.",
       p1: "Send me the link", p1d: "Your Twitch or Kick VOD, your podcast or your YouTube video.",
       p2: "I pick the best moments", p2d: "I go through the whole video and cut the parts with the strongest hooks.",
       p3: "You get the clips", p3d: "Edited, vertical and with their post caption.",
-      "h-paquetes": 'Weekly <span class="hl">packages</span>',
+      "h-paquetes": 'Weekly packages',
       "sub-paquetes": "Choose based on how much you post.",
       sello: "Best seller",
       pq1: "Starter", "pq1-nota": "Try how your account grows with clips: up to 2 weeks.",
@@ -712,10 +867,10 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
       pq3a: "<b>15 clips</b> per week: 2 a day", pq3b: "Everything in Weekly, plus:", pq3c: "Your own style: colors and font", pq3d: "2 rounds of revisions",
       "pq-extra": "Pay week by week. Add-ons: posting the clips on your accounts and rush deliveries.",
       "pr-titulo": "Still deciding?", "pr-texto": "Ask for your 2 free clips or message me and we'll build a package that fits you.", "pr-correo": "Email",
-      "h-sobre": 'About <span class="hl">me</span>',
+      "h-sobre": 'About me',
       sobre1: "I'm Ariel, a vertical clip editor based in Bolivia. You work directly with me, no middlemen: the person who edits your videos is the one who answers you.",
       sobre2: "Working from Bolivia lets me charge less than most editors without lowering the quality: I'd rather you judge me by the results.",
-      "h-faq": 'Frequently asked <span class="hl">questions</span>',
+      "h-faq": 'Frequently asked questions',
       "sub-faq": "If you have any other question, message me and I'll answer personally.",
       q1: "How long does delivery take?",
       a1: "Between 1 and 4 days, depending on the length of the footage and the number of clips. If you have a deadline, let me know when you order and we'll plan around it.",
@@ -744,7 +899,7 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
   document.querySelectorAll("[data-i18n]").forEach(function (el) { es[el.dataset.i18n] = el.textContent; });
   document.querySelectorAll("[data-i18n-html]").forEach(function (el) { es[el.dataset.i18nHtml] = el.innerHTML; });
   es.copiado = "¡Copiado!";
-  es["aria-corte"] = "Comparar antes y después"; es["aria-sonido"] = "Activar sonido"; es["aria-sin-sonido"] = "Quitar sonido";
+  es["aria-corte"] = "Comparar antes y después"; es["aria-sonido"] = "Activar sonido"; es["aria-sin-sonido"] = "Quitar sonido"; es["aria-play"] = "Reproducir"; es["aria-mini"] = "Hablar con Ariel por WhatsApp"; es["aria-avance"] = "Adelantar o retroceder"; es["aria-ant"] = "Video anterior"; es["aria-sig"] = "Video siguiente";
   textos.es = es;
   var actual = "es";
 
@@ -757,6 +912,8 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
     document.querySelectorAll(".idioma button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
     document.getElementById("corte").setAttribute("aria-label", t["aria-corte"]);
     marcarSonido();
+    document.getElementById("mini").setAttribute("aria-label", t["aria-mini"]);
+    document.getElementById("globo").classList.remove("ver");
     actualizarWhatsApp(lang);
     // los titulares nuevos (el otro idioma) salen ya pintados donde ya se vieron
     document.querySelectorAll(".visto .hl, .hero .hl").forEach(function (h) { if (inicio) h.classList.add("pintado"); });
@@ -833,6 +990,7 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
     if (document.visibilityState !== "visible") return;
     todos.forEach(function (v) {         // al volver a la pestana, siguen los que estan en pantalla
       var r = v.getBoundingClientRect();
+      if (v.closest(".escena .clip:not(.activo)")) return;
       if (v.paused && !pausaUsuario.has(v) && r.bottom > 0 && r.top < innerHeight) v.play().catch(function () {});
     });
   });
@@ -841,6 +999,8 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
       entradas.forEach(function (e) {
         var v = e.target === cmp ? vDespues : e.target;
         if (e.isIntersecting) {
+          var fig = v.closest(".escena .clip");
+          if (fig && !fig.classList.contains("activo")) return;
           if (v.paused && !pausaUsuario.has(v)) { if (v.preload === "none") v.preload = "auto"; v.play().catch(function () {}); }
         } else if (!v.paused) { pausaMia.add(v); v.pause(); }
       });
@@ -905,6 +1065,160 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
     }
     requestAnimationFrame(paso);
   }
+
+  // ---- Videos sin controles: tocar = pausar/seguir, un boton de sonido y una linea fina de avance ----
+  document.querySelectorAll(".v-limpio").forEach(function (caja) {
+    var v = caja.querySelector("video"), son = caja.querySelector(".v-sonido"), play = caja.querySelector(".v-play");
+    var avance = caja.querySelector(".v-avance"), tiempo = caja.querySelector(".v-tiempo"), oido = false, moviendo = false;
+    function reloj(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
+    function pintar() {
+      if (!v.duration) return;
+      if (!moviendo) avance.value = v.currentTime / v.duration * 1000;
+      avance.style.setProperty("--p", avance.value / 10 + "%");
+      tiempo.textContent = reloj(moviendo ? avance.value / 1000 * v.duration : v.currentTime);
+      avance.setAttribute("aria-valuetext", tiempo.textContent);
+    }
+    avance.addEventListener("input", function () {
+      if (!v.duration) return;
+      moviendo = true; v.currentTime = avance.value / 1000 * v.duration; pintar();
+    });
+    ["change", "pointerup", "pointercancel"].forEach(function (ev) { avance.addEventListener(ev, function () { moviendo = false; }); });
+    function alternar() {
+      if (v.paused) { pausaUsuario.delete(v); if (v.preload === "none") v.preload = "auto"; v.play().catch(function () {}); }
+      else { pausaUsuario.add(v); v.pause(); }
+    }
+    v.addEventListener("click", function () {
+      var fig = caja.closest(".escena .clip");
+      if (fig && !fig.classList.contains("activo")) { elegirMotion(fig, true); return; }
+      alternar();
+    });
+    play.addEventListener("click", alternar);
+    son.addEventListener("click", function () {
+      var fig = caja.closest(".escena .clip");
+      if (fig && !fig.classList.contains("activo")) elegirMotion(fig, true);
+      v.muted = !v.muted;
+      if (!v.muted) {
+        if (!oido) { oido = true; v.currentTime = 0; }      // la primera vez con sonido, desde el principio
+        callar(v);
+      }
+      if (v.paused) { pausaUsuario.delete(v); v.preload = "auto"; v.play().catch(function () {}); }
+    });
+    function estado() {
+      var t = textos[actual] || textos.es;
+      caja.classList.toggle("pausado", v.paused);
+      son.setAttribute("aria-pressed", String(!v.muted));
+      son.setAttribute("aria-label", v.muted ? t["aria-sonido"] : t["aria-sin-sonido"]);
+      play.setAttribute("aria-label", t["aria-play"]);
+      avance.setAttribute("aria-label", t["aria-avance"]);
+    }
+    ["play", "pause", "volumechange"].forEach(function (ev) { v.addEventListener(ev, estado); });
+    ["timeupdate", "seeked", "loadedmetadata"].forEach(function (ev) { v.addEventListener(ev, pintar); });
+    estado();
+  });
+
+  // ---- Motion graphics: un video es el protagonista y el fondo de la seccion toma su color ----
+  var motion = document.getElementById("motion"), escena = motion.querySelector(".escena");
+  var figs = Array.prototype.slice.call(escena.children);
+  var chico = window.matchMedia("(max-width: 760px)");
+  // mueve la tira con el "iman" apagado (si no, a veces corta el movimiento a medio camino) y lo prende al llegar
+  function deslizar(tira, x) {
+    clearTimeout(tira.espera); tira.classList.add("yendo");
+    var de = tira.scrollLeft, t0 = performance.now(), turno = tira.turno = (tira.turno || 0) + 1;
+    x = Math.max(0, Math.min(tira.scrollWidth - tira.clientWidth, x)); tira.destino = x;
+    function paso(t) {
+      if (tira.turno !== turno) return;
+      var k = Math.min(1, Math.max(0, (t - t0) / 420));
+      tira.scrollLeft = de + (x - de) * (1 - Math.pow(1 - k, 4));
+      if (k < 1) requestAnimationFrame(paso);
+    }
+    if (mov) requestAnimationFrame(paso);
+    tira.espera = setTimeout(function () {      // pase lo que pase, termina centrado
+      tira.turno++; tira.scrollLeft = x; tira.destino = null; tira.classList.remove("yendo", "arrastrando");
+    }, mov ? 480 : 0);
+  }
+  var yendo = 0;                            // la tira se mueve sola hacia un video: no cambiar de protagonista en el camino
+  function seVe(v) { var q = v.getBoundingClientRect(); return Math.min(q.bottom, innerHeight) - Math.max(q.top, 0) > q.height * 0.4; }
+  function elegirMotion(fig, tocar) {
+    var cambio = !fig.classList.contains("activo");
+    if (!fig.classList.contains("activo")) {
+      figs.forEach(function (f) {
+        var on = f === fig, v = f.querySelector("video");
+        f.classList.toggle("activo", on);
+        if (!on) { v.muted = true; if (!v.paused) { pausaMia.add(v); v.pause(); } }
+      });
+      motion.dataset.tema = fig.dataset.tema;
+    }
+    if (tocar || (cambio && inicio && seVe(fig.querySelector("video")))) {
+      var v = fig.querySelector("video");
+      pausaUsuario.delete(v); if (v.preload === "none") v.preload = "auto"; v.play().catch(function () {});
+      if (tocar && chico.matches) { yendo = Date.now() + 550; deslizar(escena, fig.offsetLeft - (escena.clientWidth - fig.offsetWidth) / 2); }
+    }
+  }
+  function centrado() {                     // celular: el que queda en el medio al deslizar
+    if (!chico.matches || Date.now() < yendo) return;
+    var medio = escena.scrollLeft + escena.clientWidth / 2;
+    elegirMotion(figs.reduce(function (a, b) {
+      var d = function (f) { return Math.abs(f.offsetLeft + f.offsetWidth / 2 - medio); };
+      return d(b) < d(a) ? b : a;
+    }), false);
+  }
+  escena.addEventListener("scroll", function () { requestAnimationFrame(centrado); }, { passive: true });
+  elegirMotion(figs[0], false);
+
+  // ---- Deslizar entre videos en computadora: flechas o arrastrar con el mouse ----
+  document.querySelectorAll(".carril").forEach(function (sec) {
+    var tira = sec.querySelector(".clips"), items = Array.prototype.slice.call(tira.children);
+    var ant = sec.querySelector(".f-ant"), sig = sec.querySelector(".f-sig"), esMotion = tira === escena;
+    function centro(f) { return f.offsetLeft - (tira.clientWidth - f.offsetWidth) / 2; }
+    function cual() {
+      if (esMotion) return figs.findIndex(function (f) { return f.classList.contains("activo"); });
+      var n = 0, donde = tira.destino == null ? tira.scrollLeft : tira.destino;
+      items.forEach(function (f, k) { if (Math.abs(centro(f) - donde) < Math.abs(centro(items[n]) - donde)) n = k; });
+      return n;
+    }
+    function marcar() {
+      var t = textos[actual] || textos.es, n = cual();
+      ant.disabled = n <= 0; sig.disabled = n >= items.length - 1;
+      ant.setAttribute("aria-label", t["aria-ant"]); sig.setAttribute("aria-label", t["aria-sig"]);
+    }
+    function ir(n) {
+      n = Math.max(0, Math.min(items.length - 1, n));
+      if (esMotion) elegirMotion(items[n], true);
+      else deslizar(tira, centro(items[n]));
+      marcar();
+    }
+    ant.addEventListener("click", function () { ir(cual() - 1); });
+    sig.addEventListener("click", function () { ir(cual() + 1); });
+    tira.addEventListener("scroll", function () { requestAnimationFrame(marcar); }, { passive: true });
+    tira.addEventListener("click", function () { setTimeout(marcar, 0); });
+    window.addEventListener("resize", marcar);
+
+    var x0 = null, s0 = 0, n0 = 0, movio = false;
+    tira.addEventListener("pointerdown", function (e) {
+      movio = false;
+      if (e.pointerType !== "mouse" || e.button !== 0 || !chico.matches || e.target.closest("button, input")) return;
+      x0 = e.clientX; s0 = tira.scrollLeft; n0 = cual();
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (x0 === null) return;
+      if (!movio && Math.abs(e.clientX - x0) < 6) return;
+      movio = true; clearTimeout(tira.espera); tira.turno = (tira.turno || 0) + 1; tira.destino = null; tira.classList.add("arrastrando");
+      tira.scrollLeft = s0 - (e.clientX - x0);
+    });
+    function soltar(e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (!movio) return;
+      var n = Math.abs(dx) > 50 ? n0 + (dx < 0 ? 1 : -1) : n0;
+      n = Math.max(0, Math.min(items.length - 1, n));
+      deslizar(tira, centro(items[n]));
+    }
+    window.addEventListener("pointerup", soltar);
+    window.addEventListener("pointercancel", soltar);
+    // soltar despues de arrastrar no cuenta como un toque en el video
+    tira.addEventListener("click", function (e) { if (movio) { movio = false; e.preventDefault(); e.stopPropagation(); } }, true);
+    marcar();
+  });
 
   // ---- Luces: el color de cada video tine un resplandor suave mientras suena ----
   var aura = document.querySelector(".aura");
@@ -979,6 +1293,209 @@ section { padding-block: clamp(48px, 7vw, 76px); border-top-color: color-mix(in 
   } else {
     secciones.forEach(verSeccion);
   }
+
+  // ---- Linea de edicion: la mascota es el cursor. Avanza rodando con la pagina, mira al mouse y se puede arrastrar ----
+  (function () {
+    var FRASES = {
+      es: ["Hola, yo te acompaño. Arrástrame.", "Mueve la barra y mira el cambio.", "Ponles sonido, mejoran mucho.", "En dos de estos salgo yo.",
+           "Aquí no se cuela ni un silencio.", "¿Dudas con los precios? Tócame.", "¿Tienes otra pregunta? Tócame.", ""],
+      en: ["Hi, I'll ride along. Drag me.", "Drag the bar and see the change.", "Turn the sound on, trust me.", "I star in two of these.",
+           "No awkward silence gets past us.", "Questions about prices? Tap me.", "Got another question? Tap me.", ""]
+    };
+    var linea = document.getElementById("linea"), pista = document.getElementById("pista"), mini = document.getElementById("mini"), globo = document.getElementById("globo");
+    var tramos = Array.prototype.slice.call(pista.querySelectorAll(".tramo")), aguja = pista.querySelector(".aguja");
+    var rueda = mini.querySelector(".rueda"), salto = mini.querySelector(".salto"), grande = document.querySelector(".mascota");
+    var caras = [mini.querySelector(".cara"), grande.querySelector(".cara")];
+    var topes = [], cajas = [], tope = 1, x = 0, giro = 0, quieto = 0, vivo = false, previo = 0;
+    var mouse = null, vista = [[0, 0], [0, 0]], seccion = -1, dichas = {}, apagar;
+    var techo = function () { return Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+
+    function medir() {                       // donde empieza cada parte de la pagina y cada pedazo de la linea
+      tope = techo();
+      var n = tramos.length;
+      topes = tramos.map(function (t, k) {
+        if (!k) return 0;
+        var sec = document.querySelector(t.getAttribute("href")).closest("section");
+        return Math.min(sec.getBoundingClientRect().top + scrollY - innerHeight * 0.4, tope - (n - k) * 40);
+      });
+      topes.push(tope);
+      cajas = tramos.map(function (t) { return [t.offsetLeft, t.offsetWidth]; });
+    }
+    function lugar() {                       // pagina -> punto de la linea
+      var y = Math.max(0, Math.min(tope, scrollY)), k = 0;
+      while (k < tramos.length - 1 && y >= topes[k + 1]) k++;
+      var p = (y - topes[k]) / Math.max(1, topes[k + 1] - topes[k]);
+      return { k: k, x: cajas[k][0] + cajas[k][1] * Math.max(0, Math.min(1, p)) };
+    }
+    function irA(px) {                       // punto de la linea -> pagina
+      var k = 0;
+      while (k < tramos.length - 1 && px >= cajas[k + 1][0]) k++;
+      var p = Math.max(0, Math.min(1, (px - cajas[k][0]) / cajas[k][1]));
+      window.scrollTo({ top: topes[k] + (topes[k + 1] - topes[k]) * p, behavior: "instant" });
+    }
+    function decir(k, siempre) {
+      var texto = (FRASES[actual] || FRASES.es)[k];
+      if (!texto || (dichas[k] && !siempre)) return;
+      dichas[k] = true; globo.textContent = texto; ubicarGlobo(); globo.classList.add("ver");
+      clearTimeout(apagar); apagar = setTimeout(function () { globo.classList.remove("ver"); }, 4200);
+    }
+    function ubicarGlobo() {
+      var a = globo.offsetWidth, c = pista.getBoundingClientRect().left + x, izq = Math.max(10, Math.min(innerWidth - a - 24, c - a / 2));
+      globo.style.left = izq + "px"; globo.style.setProperty("--pico", Math.max(18, Math.min(a - 18, c - izq)) + "px");
+    }
+    function mirar(cara, v, meta) {
+      v[0] += (meta[0] - v[0]) * 0.22; v[1] += (meta[1] - v[1]) * 0.22;
+      cara.style.backgroundPosition = Math.round(6 + v[0] * 6) / 12 * 100 + "% " + Math.round(3 + v[1] * 3) / 6 * 100 + "%";
+      return Math.abs(meta[0] - v[0]) + Math.abs(meta[1] - v[1]) > 0.01;
+    }
+    // ---- El salto: de la isla al cierre y de vuelta ----
+    var vuelo = document.getElementById("vuelo"), giraV = vuelo.firstChild, enGrande = null, volando = false, salida = null, ahoraV = null;
+    var VUELA = 700, AGACHA = 130, REBOTA = 620;
+    function caja(el) { var q = el.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, d: q.width }; }
+    function posar() {                      // cada bola en su sitio, sin salto
+      volando = false; vuelo.classList.remove("ver"); mini.classList.remove("vuela");
+      mini.classList.toggle("fuera", enGrande); grande.classList.toggle("vacia", !enGrande);
+    }
+    function empujar(el, px) { if (el.animate) el.animate([{ translate: "0 0" }, { translate: "0 " + px + "px", offset: .22, easing: "ease-out" }, { translate: "0 " + -px * .35 + "px", offset: .55 }, { translate: "0 0" }], { duration: 480, easing: "ease-in-out" }); }
+    function chispas(c) {
+      if (!vuelo.animate) return;
+      ["#ffd60a", "#ff6a1f", "#3ddc84", "#38bdf8", "#ffffff", "#ffd60a", "#b9a7ff", "#ff6a5e", "#3ddc84", "#ffd60a"].forEach(function (color, k) {
+        var e = document.createElement("i"), lado = k % 2 ? 1 : -1, y = c.y + c.d * .42, x = c.x + lado * c.d * .22, lejos = lado * c.d * (.28 + (k * 37 % 10) / 18), alto = c.d * (.12 + (k * 53 % 10) / 22);
+        e.className = "chispa"; e.style.background = color; document.body.appendChild(e);
+        e.animate([{ transform: "translate(" + x + "px," + y + "px) scale(1)", opacity: 1, easing: "cubic-bezier(.1,.7,.4,1)" },
+          { transform: "translate(" + (x + lejos * .7) + "px," + (y - alto) + "px) scale(.9)", opacity: 1, offset: .5, easing: "ease-in" },
+          { transform: "translate(" + (x + lejos) + "px," + (y + c.d * .16) + "px) scale(.1)", opacity: 0 }], { duration: 560 + k * 26 }).onfinish = function () { e.remove(); };
+      });
+    }
+    // Al bajar salta apenas la seccion se asoma; al subir vuelve cuando se esta yendo
+    var yAntes = null, rumbo = 0;
+    function tocaGrande() {
+      var d = scrollY - (yAntes === null ? scrollY : yAntes);
+      if (yAntes === null || Math.abs(d) > 6) { yAntes = scrollY; rumbo = Math.sign(d); }
+      var D = grande.offsetWidth, arriba = grande.parentNode.getBoundingClientRect().top - D * .58;
+      if (enGrande === null) return arriba + D / 2 < innerHeight;
+      if (rumbo > 0 && arriba < innerHeight - 50) return true;
+      if (rumbo < 0 && arriba + D * .5 > innerHeight - 90) return false;
+      return enGrande;
+    }
+    function saltar(aGrande) {
+      if (enGrande === aGrande) return;
+      var primera = enGrande === null; enGrande = aGrande;
+      if (primera || !mov || !inicio) { posar(); return; }
+      var desde = volando ? ahoraV : caja(aGrande ? mini : grande);
+      if (!volando) {
+        desde.g = aGrande ? ((giro % 360) + 540) % 360 - 180 : 0;
+        desde.y = Math.max(-desde.d * .4, Math.min(innerHeight + desde.d * .4, desde.y));
+      }
+      // sale con la misma mirada que tenia la bola que se va
+      var a = aGrande ? 0 : 1; vista[1 - a] = vista[a].slice(); giraV.style.backgroundPosition = caras[a].style.backgroundPosition;
+      salida = { x: desde.x, y: desde.y, d: desde.d, g: desde.g, t: 0, prisa: volando, cae: false };
+      if (!volando) empujar(aGrande ? linea : grande.parentNode, aGrande ? 7 : 5);
+      mini.classList.toggle("fuera", aGrande); mini.classList.toggle("vuela", !aGrande); grande.classList.add("vacia");
+      globo.classList.remove("ver");
+      if (!volando) { volando = true; requestAnimationFrame(volar); }
+    }
+    function volar(t) {
+      if (!volando) return;
+      var o = salida, meta = caja(enGrande ? grande : mini), D = vuelo.offsetWidth;
+      if (!o.t) o.t = t;
+      var ms = t - o.t - (o.prisa ? 0 : AGACHA), u = Math.max(0, Math.min(1, ms / VUELA)), sx = 1, sy = 1, c;
+      var lado = meta.x >= o.x ? 1 : -1, fin = enGrande ? 0 : ((giro % 360) + 540) % 360 - 180;
+      if (ms < 0) {                          // se agacha para tomar impulso
+        var ag = Math.sin((ms + AGACHA) / AGACHA * Math.PI / 2); sy = 1 - .26 * ag; sx = 1 + .18 * ag;
+        c = { x: o.x, y: o.y + o.d * (1 - sy) / 2, d: o.d, g: o.g };
+      } else if (u < 1) {                    // vuela en arco, girando
+        var e = u * u * (3 - 2 * u), alto = Math.max(110, Math.min(innerHeight * .26, 240)), v = Math.abs(1 - 2 * u);
+        c = { x: o.x + (meta.x - o.x) * (u + e) / 2, y: o.y + (meta.y - o.y) * e - alto * 4 * u * (1 - u), d: o.d + (meta.d - o.d) * e, g: o.g + (fin + 360 * lado - o.g) * (u + e) / 2 };
+        var es = .13 * v * Math.min(1, u * 8); sy = 1 + es; sx = 1 - es * .75;
+      } else {                               // cae, se aplasta y rebota
+        if (!o.cae) { o.cae = true; if (enGrande) { chispas(meta); empujar(grande.parentNode, 9); } else empujar(linea, 8); }
+        var k = ms - VUELA, am = .5 * Math.exp(-k / 125) * Math.sin(k / 52 - .27);
+        sy = 1 - am; sx = 1 + am * .7;
+        c = { x: meta.x, y: meta.y + meta.d * (1 - sy) / 2, d: meta.d, g: fin };
+        if (k > REBOTA) { ahoraV = null; posar(); despertar(); return; }
+      }
+      ahoraV = c;
+      vuelo.style.transform = "translate(" + (c.x - D / 2).toFixed(2) + "px," + (c.y - D / 2).toFixed(2) + "px) scale(" + (c.d / D * sx).toFixed(4) + "," + (c.d / D * sy).toFixed(4) + ")";
+      giraV.style.transform = "rotate(" + c.g.toFixed(2) + "deg)";
+      vuelo.style.zIndex = (enGrande ? u < .3 : u > .7) ? 33 : 29;      // sale de la isla por delante y aterriza por detras
+      vuelo.style.opacity = ""; vuelo.classList.add("ver");
+      requestAnimationFrame(volar);
+    }
+    // la imagen grande se prepara antes de llegar, para que el primer salto no se trabe
+    var lista = false;
+    function preparar() { if (lista) return; lista = true; var im = new Image(); im.src = "mascota_mira_grande.webp"; if (im.decode) im.decode().then(calentar, function () {}); }
+    function calentar() {                   // la dibuja un momento, diminuta y casi invisible
+      if (volando) return;
+      vuelo.style.opacity = ".01"; vuelo.style.transform = "scale(.02)"; vuelo.classList.add("ver");
+      setTimeout(function () { vuelo.style.opacity = ""; if (!volando) vuelo.classList.remove("ver"); }, 250);
+    }
+    window.addEventListener("load", function () { setTimeout(preparar, 2500); });
+
+    function hacia(el) {
+      if (!mouse) return el === mini ? [0.25, -0.35] : [0, 0];
+      var q = el.getBoundingClientRect(), dx = mouse[0] - q.left - q.width / 2, dy = mouse[1] - q.top - q.height / 2;
+      return [Math.max(-1, Math.min(1, dx / 420)), Math.max(-1, Math.min(1, dy / 320))];
+    }
+    function cuadro(t) {
+      var sigue = false, l = lugar(), dx = l.x - x, dt = Math.min(50, t - previo || 16); previo = t;
+      x = l.x;
+      if (Math.abs(dx) > 0.05) { quieto = t; if (mov) giro += dx / (mini.offsetWidth / 2) * 57.3; sigue = true; }
+      else if (Math.abs(giro % 360) > 0.3) {      // al parar se endereza sola
+        if (t - quieto > 90) { var recto = Math.round(giro / 360) * 360; giro += (recto - giro) * (1 - Math.pow(0.988, dt)); }
+        sigue = true;
+      } else giro = 0;
+      mini.style.transform = "translateX(" + (pista.getBoundingClientRect().left + x).toFixed(1) + "px)";
+      aguja.style.width = x.toFixed(1) + "px";
+      rueda.style.transform = "rotate(" + giro.toFixed(1) + "deg)";
+      if (mov) {
+        if (mirar(caras[0], vista[0], hacia(mini))) sigue = true;
+        if (enGrande && !volando && mirar(caras[1], vista[1], hacia(grande))) sigue = true;
+      }
+      var volvia = enGrande; saltar(tocaGrande());
+      if (l.k !== seccion) {
+        seccion = l.k;
+        tramos.forEach(function (a, n) { a.classList.toggle("ahora", n === l.k); a.classList.toggle("pasado", n < l.k);
+          if (n === l.k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+        if (l.k > 3) preparar();
+        globo.classList.remove("ver");
+        if (inicio && mov && !volvia && !enGrande) { salto.classList.remove("brinca"); void salto.offsetWidth; salto.classList.add("brinca"); }
+        clearTimeout(cuadro.espera); cuadro.espera = setTimeout(function () { if (!arrastra && !enGrande && !volando) decir(l.k); }, 650);
+      }
+      if (globo.classList.contains("ver")) ubicarGlobo();
+      vivo = sigue;
+      if (sigue) requestAnimationFrame(cuadro);
+    }
+    function despertar() { if (!vivo) { vivo = true; previo = 0; requestAnimationFrame(cuadro); } }
+    window.addEventListener("scroll", despertar, { passive: true });
+    window.addEventListener("pointermove", function (e) { mouse = [e.clientX, e.clientY]; despertar(); }, { passive: true });
+    window.addEventListener("pointerdown", function (e) { mouse = [e.clientX, e.clientY]; despertar(); }, { passive: true });
+    window.addEventListener("resize", function () { medir(); despertar(); });
+    new ResizeObserver(function () { medir(); despertar(); }).observe(document.querySelector(".wrap"));
+
+    // arrastrar la mascota = recorrer la pagina; tocarla = WhatsApp
+    var arrastra = null, corrio = false;
+    mini.addEventListener("pointerdown", function (e) { if (e.button) return; arrastra = e.clientX; corrio = false; mini.setPointerCapture(e.pointerId); });
+    mini.addEventListener("pointermove", function (e) {
+      if (arrastra === null || (!corrio && Math.abs(e.clientX - arrastra) < 6)) return;
+      corrio = true; globo.classList.remove("ver"); irA(e.clientX - pista.getBoundingClientRect().left);
+    });
+    ["pointerup", "pointercancel"].forEach(function (ev) { mini.addEventListener(ev, function () { arrastra = null; }); });
+    mini.addEventListener("click", function (e) { if (corrio) { e.preventDefault(); corrio = false; } });
+    mini.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    mini.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && arrastra === null) decir(seccion, true); });
+    tramos.forEach(function (a, k) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var meta = k ? document.querySelector(a.getAttribute("href")) : null, aire = meta ? parseFloat(getComputedStyle(meta).scrollMarginTop) || 90 : 0;
+        window.scrollTo({ top: meta ? meta.getBoundingClientRect().top + scrollY - aire : 0, behavior: mov ? "smooth" : "instant" });
+      });
+    });
+    // mueve la cabeza mientras un video suena
+    document.addEventListener("volumechange", bailar, true); document.addEventListener("play", bailar, true); document.addEventListener("pause", bailar, true);
+    function bailar() { mini.classList.toggle("baila", todos.some(function (v) { return !v.muted && !v.paused; })); }
+    medir(); despertar();
+  })();
 
   // Idioma: #en / #es en el link manda; si no, lo que eligio antes; si no, el idioma del navegador
   actualizarWhatsApp("es");
