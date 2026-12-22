@@ -11,8 +11,10 @@
 <meta property="og:url" content="https://ragebaiterclipper.github.io/">
 <meta property="og:title" content="Ragebaiter Clips - Tú grabas. Yo hago que te vean.">
 <meta property="og:description" content="Clips verticales para TikTok, Reels y Shorts a partir de tus streams y podcasts. 2 clips de muestra gratis.">
-<meta property="og:image" content="https://ragebaiterclipper.github.io/icono-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ragebaiterclipper.github.io/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111215">
 <title>Ragebaiter Clips</title>
 <script>
@@ -485,7 +487,7 @@ body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 .linea { --c: #d9d7cf; position: fixed; left: 50%; bottom: var(--isla); z-index: 30; transform: translateX(-50%); width: min(560px, calc(100% - 28px)); height: 56px; display: flex; align-items: center; gap: 30px;
   padding: 0 6px 0 38px; border-radius: 99px; color: #f1f1ec; background: rgb(30 31 37 / .82); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
   border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 16px 40px rgb(0 0 0 / .42); }
-.linea:has(.t-antes.ahora) { --c: #38bdf8; } .linea:has(.t-ejemplos.ahora) { --c: #3ddc84; } .linea:has(.t-trabajo.ahora) { --c: #b9a7ff; } .linea:has(.t-paquetes.ahora) { --c: #ffd60a; }
+.linea:has(.t-resultados.ahora) { --c: #ffd60a; } .linea:has(.t-antes.ahora) { --c: #38bdf8; } .linea:has(.t-ejemplos.ahora) { --c: #3ddc84; } .linea:has(.t-trabajo.ahora) { --c: #b9a7ff; } .linea:has(.t-paquetes.ahora) { --c: #ffd60a; }
 .linea:has(.t-preguntas.ahora) { --c: #ff9f6b; } .linea:has(.t-contacto.ahora) { --c: #5fd694; } .linea:has(.t-motion.ahora) { --c: #ff6a5e; }
 body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9; } body:has(.motion[data-tema="morado"]) .linea:has(.t-motion.ahora) { --c: #9d86ff; }
 .pista { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; }
@@ -524,6 +526,28 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
 @media (max-height: 900px) and (min-width: 601px) { .mascota, .vuelo { width: clamp(150px, 26vh, 290px); } .cierre { padding-top: 14.5vh; padding-bottom: 4.6vh; } .pie { padding-top: 22px; } }
 @media (max-width: 600px) { :root { --isla: calc(12px + env(safe-area-inset-bottom, 0px)); } .linea { padding-left: 34px; gap: 26px; }
   .mascota, .vuelo { width: 150px; } .cierre { padding: 80px 20px 24px; gap: 11px; } .pie { padding-top: 18px; gap: 5px 24px; } .mini { --d: 54px; } .globo { bottom: calc(var(--isla) + 91px); } }
+
+/* Resultados con vistas */
+.res-caja { display: grid; grid-template-columns: 1fr minmax(0, 330px); gap: clamp(28px, 7vw, 96px); align-items: center; }
+.res-caja > * { min-width: 0; } .res-clip { margin: 0; }
+.resultados h2 { font-size: clamp(2.4rem, 5.4vw, 4rem); line-height: 1; } .resultados .sub { margin-block: 18px 22px; }
+.vistas { list-style: none; margin: 0; padding: 0; }
+.vistas a { display: grid; grid-template-columns: 9.6rem 1fr auto; gap: 18px; align-items: center; padding: 17px 4px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.vistas strong { font: 900 2.05rem/1 var(--font-display); letter-spacing: -.03em; white-space: nowrap; }
+.vistas li:first-child strong { background: var(--caption); color: var(--caption-ink); padding: .12em .2em .16em; border-radius: .14em; justify-self: start; }
+.vistas b { display: block; font-weight: 700; line-height: 1.3; } .vistas small { color: var(--muted); font-size: .86rem; }
+.vistas svg { width: 22px; height: 22px; opacity: .5; transition: transform .25s ease, opacity .25s ease; }
+.vistas a:hover svg { opacity: 1; transform: translate(3px, -3px); }
+.vistas a:focus-visible { outline: 2px solid var(--caption); outline-offset: 2px; border-radius: 8px; }
+.calidades { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 34px; margin: 38px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); font-weight: 600; }
+.calidades li { display: flex; align-items: center; gap: 9px; } .calidades li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--caption); }
+.globo { padding: 8px 12px; font-size: .8rem; }
+@media (max-width: 760px) {
+  .res-caja { grid-template-columns: 1fr; gap: 26px; } .res-clip { width: min(66vw, 280px); margin-inline: auto; }
+  .vistas a { grid-template-columns: 6.9rem 1fr auto; gap: 12px; padding: 14px 0; } .vistas strong { font-size: 1.5rem; }
+  .calidades { flex-direction: column; gap: 12px; margin-top: 28px; }
+  .paquetes .destacado { order: -1; }
+}
 
 /* Portada despejada: sin isla hasta que se empieza a bajar */
 .linea, .mini { transition: translate .55s cubic-bezier(.2,1.25,.4,1), visibility 0s; }
@@ -610,11 +634,30 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
     </div>
   </div>
 
+  <section aria-labelledby="t-resultados" class="revelar resultados">
+    <div class="res-caja">
+      <div>
+        <h2 id="t-resultados" data-i18n="h-res">Resultados reales</h2>
+        <p class="sub" data-i18n="sub-res">Vistas públicas en TikTok. Toca cualquiera y compruébalo.</p>
+        <ol class="vistas">
+          <li><a href="https://www.tiktok.com/@ragebaiter.clipper/video/7720383658133245204" target="_blank" rel="noopener"><strong data-i18n="r1n">301 mil</strong><span><b data-i18n="r1">La novia de Davo muestra cuánta plata tiene</b><small data-i18n="rc-mia">En mi cuenta</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@ragebaiter.clipper/video/7695253916082031892" target="_blank" rel="noopener"><strong data-i18n="r2n">251 mil</strong><span><b data-i18n="r2">El éxito y el final de un matrimonio</b><small data-i18n="rc-mia">En mi cuenta</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@ragebaiter.clipper/video/7697826638037290260" target="_blank" rel="noopener"><strong data-i18n="r3n">47 mil</strong><span><b data-i18n="r3">El inicio del imperio de Boloman</b><small data-i18n="rc-mia">En mi cuenta</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@agsixteen/video/7696607364979379476" target="_blank" rel="noopener"><strong data-i18n="r4n">31 mil</strong><span><b data-i18n="r4">Así nació Nasti Nasti</b><small data-i18n="rc-ag">En la cuenta de mi cliente AG SixTeen</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        </ol>
+        <p class="aviso" data-i18n="aviso-res">Vistas al 22 de diciembre de 2026. Los tres primeros los publiqué en mi cuenta con contenido público: sus creadores no son mis clientes.</p>
+      </div>
+      <figure class="clip res-clip">
+        <div class="tel v-limpio"><video data-luz="255 214 10" src="clips/clip14.mp4" poster="clips/clip14.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
+      </figure>
+    </div>
+  </section>
+
   <section aria-labelledby="t-antes" class="revelar azul">
     <div class="antes-despues">
       <div class="tel comparar" id="comparar">
-        <video class="c-antes" src="clips/antes_ysya.mp4" poster="clips/antes_ysya.jpg" muted playsinline preload="none" aria-hidden="true"></video>
-        <video class="c-despues" data-luz="56 189 248" src="clips/clip9.mp4" poster="clips/clip9.jpg" muted loop playsinline preload="none" aria-label="Clip editado"></video>
+        <video class="c-antes" src="clips/antes_davo.mp4" poster="clips/antes_davo.jpg" muted playsinline preload="none" aria-hidden="true"></video>
+        <video class="c-despues" data-luz="56 189 248" src="clips/clip13.mp4" poster="clips/clip13.jpg" muted loop playsinline preload="none" aria-label="Clip editado"></video>
         <span class="c-tag c-tag-antes" data-i18n="antes">Antes</span>
         <span class="c-tag c-tag-despues" data-i18n="despues">Después</span>
         <div class="c-linea" aria-hidden="true"><span></span></div>
@@ -641,19 +684,19 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
     <div class="flechas"><button type="button" class="f-ant" aria-label="Video anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="f-sig" aria-label="Video siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
     <div class="clips">
       <figure class="clip">
-        <div class="tel v-limpio"><video data-luz="230 230 230" src="clips/clip11.mp4" poster="clips/clip11.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
-        <figcaption><b>Así nació Venezuela Rial Nasti</b><span data-i18n="cat-beat">Productor / beats · 0:59</span><small class="encargo" data-i18n="encargo">Encargo real · AG SixTeen</small></figcaption>
-      </figure>
-      <figure class="clip">
         <div class="tel v-limpio"><video data-luz="56 210 240" src="clips/clip12.mp4" poster="clips/clip12.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
         <figcaption><b>Subathon de Titiz999</b><span data-i18n="cat-subathon">Streamer / anuncio · 0:22</span><small class="encargo" data-i18n="encargo-titiz">Encargo real · Titiz999</small></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="tel v-limpio"><video data-luz="230 230 230" src="clips/clip11.mp4" poster="clips/clip11.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
+        <figcaption><b>Así nació Venezuela Rial Nasti</b><span data-i18n="cat-beat">Productor / beats · 0:59</span><small class="encargo" data-i18n="encargo">Encargo real · AG SixTeen</small></figcaption>
       </figure>
       <figure class="clip">
         <div class="tel v-limpio"><video data-luz="56 189 248" src="clips/clip10.mp4" poster="clips/clip10.jpg" muted loop playsinline preload="none"></video><button type="button" class="v-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button><button type="button" class="c-sonido v-sonido" aria-label="Activar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="c-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="c-mudo" d="m22 9-6 6m0-6 6 6"/></svg></button><div class="v-pie"><span class="v-tiempo" aria-hidden="true">0:00</span><input type="range" class="v-avance" min="0" max="1000" value="0" step="1" aria-label="Adelantar o retroceder"></div></div>
         <figcaption><b>Lo que le vamos a regalar al público</b><span data-i18n="cat-vlog">Vlog / música · 0:42</span></figcaption>
       </figure>
     </div>
-    <p class="aviso" data-i18n="aviso">Ejemplos hechos con contenido público de The Wild Project (con Luisito Comunica), Cero y YSY A, para mostrar el estilo de edición. Salvo los de AG SixTeen y Titiz999, no son clientes ni trabajos encargados.</p>
+    <p class="aviso" data-i18n="aviso">Ejemplos hechos con contenido público de The Wild Project (con Luisito Comunica), DavooXeneize, Cero y YSY A, para mostrar el estilo de edición. Salvo los de AG SixTeen y Titiz999, no son clientes ni trabajos encargados.</p>
   </section>
 
   <section aria-labelledby="t-motion" class="revelar motion carril" id="motion">
@@ -677,27 +720,20 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
     <p class="aviso" data-i18n="aviso-motion">Hush es una marca inventada para mostrar mi trabajo.</p>
   </section>
 
-  <section aria-labelledby="t-calidad" class="calidad revelar">
-    <div>
-      <h2 id="t-calidad" data-i18n-html="h-calidad">Calidad de verdad, no solo bonito</h2>
-      <p class="sub" data-i18n="sub-calidad">Cada clip sale del video original en alta calidad y con el audio al nivel que usan las plataformas. Se ve nítido y suena parejo en cualquier celular.</p>
-    </div>
-    <dl class="ficha">
-      <div><dt data-i18n="c1">Resolución</dt><dd>1080 × 1920</dd></div>
-      <div><dt data-i18n="c2">Fluidez</dt><dd data-i18n="c2v">Hasta 60 fps</dd></div>
-      <div><dt data-i18n="c4">Volumen</dt><dd data-i18n="c4v">Parejo, al nivel de TikTok y YouTube</dd></div>
-      <div><dt data-i18n="c6">Ritmo</dt><dd data-i18n="c6v">Sin silencios largos ni partes que se van del tema</dd></div>
-    </dl>
-  </section>
-
   <section aria-labelledby="t-pasos" class="revelar">
-    <h2 id="t-pasos" data-i18n-html="h-pasos">Cómo trabajamos</h2>
+    <h2 id="t-pasos" data-i18n-html="h-pasos">Cómo trabajo</h2>
     <p class="sub" data-i18n="sub-pasos">Tú sigues creando. Yo me encargo del resto.</p>
     <ol class="pasos">
       <li><b data-i18n="p1">Me pasas el link</b><p data-i18n="p1d">Tu VOD de Twitch o Kick, tu podcast o tu video de YouTube.</p></li>
       <li><b data-i18n="p2">Elijo los mejores momentos</b><p data-i18n="p2d">Reviso todo el video y saco las partes con más gancho.</p></li>
       <li><b data-i18n="p3">Recibes los clips</b><p data-i18n="p3d">Editados, en vertical y con su texto para publicar.</p></li>
     </ol>
+    <ul class="calidades">
+      <li data-i18n="c1">Nítido: 1080 × 1920</li>
+      <li data-i18n="c2">Fluido: hasta 60 fps</li>
+      <li data-i18n="c4">Volumen parejo en todos los clips</li>
+      <li data-i18n="c6">Sin silencios largos ni relleno</li>
+    </ul>
   </section>
 
   <section aria-labelledby="t-paquetes" class="revelar">
@@ -719,7 +755,7 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
         <a class="btn btn-correo wa-paquete" href="https://wa.me/59175027789" target="_blank" rel="noopener" data-i18n="pq-boton">Quiero este paquete</a>
       </div>
       <div class="paquete destacado">
-        <span class="sello" data-i18n="sello">Más vendido</span>
+        <span class="sello" data-i18n="sello">Recomendado</span>
         <h3 data-i18n="pq2">Semanal</h3>
         <p class="nota" data-i18n="pq2-nota">El doble de clips por solo $10 más: más de 1 clip para cada día.</p>
         <div class="precio"><span class="monto">$35</span><span class="per" data-i18n="pq-per">USD / semana</span></div>
@@ -746,7 +782,7 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
         <a class="btn btn-correo wa-paquete" href="https://wa.me/59175027789" target="_blank" rel="noopener" data-i18n="pq-boton">Quiero este paquete</a>
       </div>
     </div>
-    <p class="extra" data-i18n="pq-extra">Pagas semana a semana. Aparte: publicación de los clips en tus cuentas y entregas urgentes.</p>
+    <p class="extra" data-i18n="pq-extra">Pagas semana a semana, por transferencia en dólares o euros, o por Binance. Aparte: publicación de los clips en tus cuentas y entregas urgentes.</p>
     <div class="precios">
       <div>
         <h3 data-i18n="pr-titulo">¿Aún no te decides?</h3>
@@ -788,7 +824,7 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
       <details><summary data-i18n="q7">¿Trabajas con contenido en inglés?</summary>
         <p data-i18n="a7">Sí. Edito contenido en español y en inglés, con los subtítulos en el idioma del video.</p></details>
       <details><summary data-i18n="q9">¿Cómo se paga?</summary>
-        <p data-i18n="a9">En Bolivia, por QR: 50% por adelantado y 50% cuando recibes los clips. Si estás en otro país, escríbeme y coordinamos el medio de pago.</p></details>
+        <p data-i18n="a9">50% por adelantado y 50% cuando recibes los clips, desde cualquier país. Puedes pagar por transferencia en dólares o en euros, o por Binance. En Bolivia, también por QR.</p></details>
       <details><summary data-i18n="q13">¿Mi contenido queda privado?</summary>
         <p data-i18n="a13">Sí. Tu contenido te pertenece: si alguna vez quisiera mostrar uno de tus clips en mi portafolio, te pediré permiso antes.</p></details>
     </div>
@@ -818,7 +854,7 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
 </div>
 
 <nav class="linea" id="linea" aria-label="Línea de edición">
-  <div class="pista" id="pista"><a href="#" class="tramo t-portada"><span data-i18n="s0">Inicio</span></a><a href="#t-antes" class="tramo t-antes"><span data-i18n="s1">Antes</span></a><a href="#t-ejemplos" class="tramo t-ejemplos"><span data-i18n="m1">Ejemplos</span></a><a href="#t-motion" class="tramo t-motion"><span data-i18n="s3">Motion</span></a><a href="#t-calidad" class="tramo t-trabajo"><span data-i18n="s4">Trabajo</span></a><a href="#t-paquetes" class="tramo t-paquetes"><span data-i18n="m3">Paquetes</span></a><a href="#t-sobre" class="tramo t-preguntas"><span data-i18n="m4">Preguntas</span></a><a href="#t-precio" class="tramo t-contacto"><span data-i18n="s7">Empieza</span></a><span class="aguja" aria-hidden="true"></span></div>
+  <div class="pista" id="pista"><a href="#" class="tramo t-portada"><span data-i18n="s0">Inicio</span></a><a href="#t-resultados" class="tramo t-resultados"><span data-i18n="s8">Resultados</span></a><a href="#t-antes" class="tramo t-antes"><span data-i18n="s1">Antes</span></a><a href="#t-ejemplos" class="tramo t-ejemplos"><span data-i18n="m1">Ejemplos</span></a><a href="#t-motion" class="tramo t-motion"><span data-i18n="s3">Motion</span></a><a href="#t-pasos" class="tramo t-trabajo"><span data-i18n="s4">Trabajo</span></a><a href="#t-paquetes" class="tramo t-paquetes"><span data-i18n="m3">Paquetes</span></a><a href="#t-sobre" class="tramo t-preguntas"><span data-i18n="m4">Preguntas</span></a><a href="#t-precio" class="tramo t-contacto"><span data-i18n="s7">Empieza</span></a><span class="aguja" aria-hidden="true"></span></div>
   <a class="wa-flotante wa" href="https://wa.me/59175027789" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
 </a>
@@ -843,7 +879,7 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
       "h-ejemplos": 'Examples of my editing',
       "sub-ejemplos": "Full clips, ready to post. Turn the sound on to watch them like on a phone.",
       "cat-beat": "Producer / beats · 0:59", "encargo": "Real client order · AG SixTeen", "cat-subathon": "Streamer / announcement · 0:22", "encargo-titiz": "Real client order · Titiz999", "cat-vlog": "Vlog / music · 0:42",
-      aviso: "Examples made from public content by The Wild Project (with Luisito Comunica), Cero and YSY A to show my editing style. Except for AG SixTeen and Titiz999, they are not clients or commissioned jobs.",
+      aviso: "Examples made from public content by The Wild Project (with Luisito Comunica), DavooXeneize, Cero and YSY A to show my editing style. Except for AG SixTeen and Titiz999, they are not clients or commissioned jobs.",
       "sub-motion": "These are not clips: they are animations and ads I make from scratch, from the idea to the motion and the sound.",
       "mg-elevator": "3D animation · 0:32", "mg-hush": "3D headphones · 0:20", "mg-me": "My own service · 0:24",
       "aviso-motion": "Hush is a made-up brand to show my work.",
@@ -852,10 +888,13 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
       antes: "Before", despues: "After", s0: "Start", s1: "Before", s3: "Motion", s4: "Process", s7: "Let's go", "aria-mini": "Message Ariel on WhatsApp",
       ad1: "From horizontal to vertical", ad2: "A title that hooks", ad3: "Captions word by word",
       "aria-play": "Play", "aria-avance": "Move through the video", "aria-ant": "Previous video", "aria-sig": "Next video",
-      "h-calidad": 'Real quality, not just pretty',
-      "sub-calidad": "Every clip is cut from the original video in high quality, with the audio at the level the platforms use. Sharp to look at and even to listen to, on any phone.",
-      c1: "Resolution", c2: "Smoothness", c2v: "Up to 60 fps", c4: "Loudness", c4v: "Even, at TikTok and YouTube level",
-      c6: "Pacing", c6v: "No long silences or off-topic tangents",
+      c1: "Sharp: 1080 × 1920", c2: "Smooth: up to 60 fps", c4: "Even volume in every clip", c6: "No long silences, no filler",
+      "h-res": "Real results", "sub-res": "Public views on TikTok. Tap any of them and check.",
+      r1n: "301K", r2n: "251K", r3n: "47K", r4n: "31K",
+      r1: "Davo's girlfriend shows how much money he has", r2: "Success and the end of a marriage", r3: "How Boloman's empire began", r4: "How Nasti Nasti was made",
+      "rc-mia": "On my account", "rc-ag": "On my client AG SixTeen's account",
+      "aviso-res": "Views as of December 22, 2026. I posted the first three on my own account using public content: their creators are not my clients.",
+      s8: "Results",
       "h-pasos": 'How it works',
       "sub-pasos": "You keep creating. I take care of the rest.",
       p1: "Send me the link", p1d: "Your Twitch or Kick VOD, your podcast or your YouTube video.",
@@ -863,7 +902,7 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
       p3: "You get the clips", p3d: "Edited, vertical and with their post caption.",
       "h-paquetes": 'Weekly packages',
       "sub-paquetes": "Choose based on how much you post.",
-      sello: "Best seller",
+      sello: "Recommended",
       pq1: "Starter", "pq1-nota": "Try how your account grows with clips: up to 2 weeks.",
       "pq-per": "USD / week", "pq-boton": "I want this package",
       "pq1-clip": "Only <b>$5 per clip</b>",
@@ -874,7 +913,7 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
       pq3: "Creator", "pq3-nota": "For creators who want to grow fast and post every day.",
       "pq3-clip": "<b>$3.27 per clip</b> · the lowest price",
       pq3a: "<b>15 clips</b> per week: 2 a day", pq3b: "Everything in Weekly, plus:", pq3c: "Your own style: colors and font", pq3d: "2 rounds of revisions",
-      "pq-extra": "Pay week by week. Add-ons: posting the clips on your accounts and rush deliveries.",
+      "pq-extra": "Pay week by week, by bank transfer in dollars or euros, or through Binance. Add-ons: posting the clips on your accounts and rush deliveries.",
       "pr-titulo": "Still deciding?", "pr-texto": "Ask for your 2 free clips or message me and we'll build a package that fits you.", "pr-correo": "Email",
       "h-sobre": 'About me',
       sobre1: "I'm Ariel, a vertical clip editor based in Bolivia. You work directly with me, no middlemen: the person who edits your videos is the one who answers you.",
@@ -894,7 +933,7 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
       q7: "Do you work with English content?",
       a7: "Yes. I edit content in Spanish and English, with captions in the language of the video.",
       q9: "How do I pay?",
-      a9: "In Bolivia, by QR: 50% upfront and 50% when you receive the clips. If you're in another country, message me and we'll agree on a payment method.",
+      a9: "50% upfront and 50% when you receive the clips, from any country. You can pay by bank transfer in dollars or euros, or through Binance. In Bolivia, also by QR.",
       q13: "Does my content stay private?",
       a13: "Yes. Your content belongs to you: if I ever want to show one of your clips in my portfolio, I'll ask for your permission first.",
       "h-precio": 'Start with <span class="hl gratis">2 free clips</span>',
@@ -1306,9 +1345,9 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
   // ---- Linea de edicion: la mascota es el cursor. Avanza rodando con la pagina, mira al mouse y se puede arrastrar ----
   (function () {
     var FRASES = {
-      es: ["Hola, yo te acompaño. Arrástrame.", "Mueve la barra y mira el cambio.", "Ponles sonido, mejoran mucho.", "En dos de estos salgo yo.",
+      es: ["Hola, yo te acompaño. Arrástrame.", "Tócalos, son vistas reales.", "Mueve la barra y mira el cambio.", "Ponles sonido, mejoran mucho.", "En dos de estos salgo yo.",
            "Aquí no se cuela ni un silencio.", "¿Dudas con los precios? Tócame.", "¿Tienes otra pregunta? Tócame.", ""],
-      en: ["Hi, I'll ride along. Drag me.", "Drag the bar and see the change.", "Turn the sound on, trust me.", "I star in two of these.",
+      en: ["Hi, I'll ride along. Drag me.", "Tap them, the views are real.", "Drag the bar and see the change.", "Turn the sound on, trust me.", "I star in two of these.",
            "No awkward silence gets past us.", "Questions about prices? Tap me.", "Got another question? Tap me.", ""]
     };
     var linea = document.getElementById("linea"), pista = document.getElementById("pista"), mini = document.getElementById("mini"), globo = document.getElementById("globo");
@@ -1364,8 +1403,20 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
     function decir(k, siempre) {
       var texto = (FRASES[actual] || FRASES.es)[k];
       if (oculta || !texto || (dichas[k] && !siempre)) return;
-      dichas[k] = true; globo.textContent = texto; ubicarGlobo(); globo.classList.add("ver");
-      clearTimeout(apagar); apagar = setTimeout(function () { globo.classList.remove("ver"); }, 4200);
+      globo.textContent = texto; ubicarGlobo();
+      if (estorba()) { if (!siempre) { clearTimeout(cuadro.espera); cuadro.espera = setTimeout(function () { if (k === seccion && arrastra === null && !enGrande && !volando) decir(k); }, 500); } return; }
+      dichas[k] = true; globo.classList.add("ver");
+      clearTimeout(apagar); apagar = setTimeout(function () { globo.classList.remove("ver"); }, 3000);
+    }
+    var cuida = null;                        // botones, textos y barras de video que el globo no debe tapar
+    function estorba() {
+      cuida = cuida || document.querySelectorAll(".wrap .btn, .wrap .copiar, .wrap code, .v-pie, .v-sonido, .c-sonido, .c-linea span, .wrap h2, .wrap h3, .wrap section p, .wrap li, .precio, summary, figcaption");
+      var a = globo.offsetWidth, h = globo.offsetHeight, iz = parseFloat(globo.style.left), ab = innerHeight - parseFloat(getComputedStyle(globo).bottom), ar = ab - h;
+      for (var i = 0; i < cuida.length; i++) {
+        var q = cuida[i].getBoundingClientRect();
+        if (q.width && q.bottom > ar - 6 && q.top < ab + 6 && q.right > iz - 6 && q.left < iz + a + 6) return true;
+      }
+      return false;
     }
     function ubicarGlobo() {
       var a = globo.offsetWidth, c = pista.getBoundingClientRect().left + x, izq = Math.max(10, Math.min(innerWidth - a - 24, c - a / 2));
@@ -1485,13 +1536,13 @@ body:has(.motion[data-tema="claro"]) .linea:has(.t-motion.ahora) { --c: #e6e2d9;
         seccion = l.k;
         tramos.forEach(function (a, n) { a.classList.toggle("ahora", n === l.k); a.classList.toggle("pasado", n < l.k);
           if (n === l.k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-        if (l.k > 3) preparar();
+        if (l.k > 4) preparar();
         globo.classList.remove("ver");
         if (inicio && mov && !volvia && !enGrande && !oculta) { salto.classList.remove("brinca"); void salto.offsetWidth; salto.classList.add("brinca"); }
         clearTimeout(cuadro.espera); cuadro.espera = setTimeout(function () { if (!arrastra && !enGrande && !volando) decir(l.k); }, 650);
       }
       asomar();
-      if (globo.classList.contains("ver")) ubicarGlobo();
+      if (globo.classList.contains("ver")) { ubicarGlobo(); if (estorba()) globo.classList.remove("ver"); }
       vivo = sigue;
       if (sigue) requestAnimationFrame(cuadro);
     }
